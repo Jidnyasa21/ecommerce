@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A working test storefront and catalogue-grounded shopping assistant.">
+<title>Everyday Edit — Shop the useful things</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="notice"><span>Everyday Edit Studio</span><span>Test orders only. Nothing is charged or shipped.</span></div>
+<header class="mast"><div class="wrap mast-int">
+<a class="logo" href="/" aria-label="Everyday Edit home">everyday<span>edit.</span></a>
+<nav aria-label="Store"><button data-view="shop" aria-current="page">Shop</button><button data-view="orders">Orders</button><button id="staff-tab" data-view="staff" hidden>Staff</button></nav>
+<div class="head-actions"><button id="account-button" class="ghost">Sign in</button><button id="basket-button" data-view="basket" class="outline">Bag <span id="basket-count">0</span></button></div>
+</div></header>
+<main class="wrap" id="main">
+<section id="view-shop">
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-text"><p class="eyebrow"><span></span> EDIT 01 / DAILY GEAR</p>
+<h1 id="hero-title">Useful things.<br><i>Better days.</i></h1>
+<p>Desk, commute, and everything in between. A small collection of things worth carrying.</p><a class="primary" href="#catalogue">Shop the edit <span aria-hidden="true">↘</span></a></div>
+<div class="hero-visual" aria-hidden="true"><div class="orbit"></div><div class="orbit o-two"></div><div class="hero-art" data-art="bag"></div><div class="hero-badge">MADE FOR<br>THE IN-BETWEEN</div></div>
+</section>
+<section id="catalogue" aria-labelledby="catalogue-title">
+<div class="section-head"><div><p class="eyebrow">THE COLLECTION</p><h2 id="catalogue-title">The everyday lineup.</h2></div><label class="search" for="search">Search products<input id="search" type="search" placeholder="Try “desk lamp”" autocomplete="off"></label></div>
+<div class="filters" id="filters" aria-label="Product categories"></div>
+<p id="product-count" class="muted small" aria-live="polite"></p><div class="grid" id="products"></div>
+</section>
+<section class="policy-band"><p class="eyebrow">GOOD TO KNOW</p><h2>Store policies</h2><div class="policy-grid" id="policies"></div></section>
+</section>
+<section id="view-basket" class="internal" hidden><p class="eyebrow">YOUR SELECTION</p><h1>Shopping bag.</h1><div id="basket"></div></section>
+<section id="view-orders" class="internal" hidden><p class="eyebrow">TRACKING</p><h1>Your orders.</h1><div id="orders"></div></section>
+<section id="view-staff" class="internal" hidden><p class="eyebrow">OPERATIONS</p><h1>Staff dashboard.</h1><div id="staff"></div></section>
+</main>
+<footer><div class="wrap footer-inner"><span>EVERYDAY EDIT / DEMO STORE</span><span>Original illustrations. No live payment or shipping.</span></div></footer>
+<button class="assistant-fab primary" id="chat-open">Ask the store <span aria-hidden="true">↗</span></button>
+<p id="toast" class="toast" role="status" hidden></p>
+<dialog id="chat-dialog" aria-labelledby="assistant-title">
+<div class="dialog-head"><div><p class="eyebrow">SOURCE-BACKED ANSWERS</p><h2 id="assistant-title">Shopping assistant</h2></div><button class="ghost" id="chat-close" aria-label="Close assistant">Close</button></div>
+<p class="muted small">Answers use this catalogue and its store policies. No external AI service.</p>
+<div id="chat-log" role="log" aria-live="polite"><div class="assistant-msg">Ask for a product under your budget, or ask about shipping and returns.</div></div>
+<div class="chips" id="chat-chips"><button type="button">A desk lamp under ₹2,000</button><button type="button">What is the return policy?</button></div>
+<form id="chat-form"><label for="question" class="sr-only">Your question</label><input id="question" maxlength="280" required placeholder="Ask about a product or policy"><button class="primary" type="submit">Ask</button></form>
+</dialog>
+<dialog id="account-dialog" aria-labelledby="account-title">
+<div class="dialog-head"><div><p class="eyebrow">ACCOUNT</p><h2 id="account-title">Sign in</h2></div><button class="ghost" id="account-close" type="button">Close</button></div>
+<form id="auth-form"><label for="email">Email</label><input id="email" type="email" maxlength="120" autocomplete="email" required><label for="password">Password</label><input id="password" type="password" maxlength="128" minlength="10" autocomplete="current-password" required><p class="muted small">Use a demo email and a unique test password, not your real credentials.</p><p id="account-error" class="error" role="alert" hidden></p><button id="auth-submit" class="primary" type="submit">Sign in</button><button class="ghost" id="auth-switch" type="button">Create an account</button></form>
+<div id="account-state" hidden><p id="account-email"></p><button id="signout" type="button" class="outline">Sign out</button></div>
+</dialog>
+<noscript><p>This storefront needs JavaScript enabled.</p></noscript>
+</body></html>
